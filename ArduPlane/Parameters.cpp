@@ -1292,6 +1292,12 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     AP_GROUPINFO("RNGFND_LND_DIST", 41, ParametersG2, rangefinder_land_engage_dist_m, 0),
 #endif
 
+#if AP_PLANE_CFJ_ENABLED
+    // @Group: CFJ_
+    // @Path: cfj_mixer.cpp
+    AP_SUBGROUPINFO(cfj_mixer, "CFJ_", 42, ParametersG2, AP_CFJ_Mixer),
+#endif
+
     AP_GROUPEND
 };
 

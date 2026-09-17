@@ -1066,6 +1066,13 @@ void Plane::servos_output(void)
 
     SRV_Channels::calc_pwm();
 
+#if AP_PLANE_CFJ_ENABLED
+    const bool cfj_mode = control_mode == &mode_manual || control_mode == &mode_fbwa || control_mode == &mode_acro;
+    g2.cfj_mixer.update(cfj_mode && arming.is_armed_and_safety_off() &&
+                        !any_failsafe_triggered() && !failsafe.rc_failsafe,
+                        SRV_Channels::get_output_scaled(SRV_Channel::k_rudder));
+#endif
+
     SRV_Channels::output_ch_all();
 
     srv.push();

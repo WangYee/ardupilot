@@ -3,6 +3,7 @@
 #define AP_PARAM_VEHICLE_NAME plane
 
 #include <AP_Common/AP_Common.h>
+#include "cfj_mixer.h"
 
 // Global parameter class.
 //
@@ -564,6 +565,10 @@ public:
 #endif
 
     AP_Float guided_timeout;
+
+#if AP_PLANE_CFJ_ENABLED
+    AP_CFJ_Mixer cfj_mixer;
+#endif
 
 #if AP_SCRIPTING_ENABLED && AP_FOLLOW_ENABLED
     AP_Follow follow;
