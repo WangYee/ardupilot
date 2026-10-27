@@ -1067,7 +1067,12 @@ void Plane::servos_output(void)
     SRV_Channels::calc_pwm();
 
 #if AP_PLANE_CFJ_ENABLED
-    const bool cfj_mode = control_mode == &mode_manual || control_mode == &mode_fbwa || control_mode == &mode_acro;
+    const bool cfj_yaw_autotune = control_mode == &mode_autotune && autotuning &&
+                                  (g2.axis_bitmask.get() & int8_t(AutoTuneAxis::YAW)) &&
+                                  g.acro_yaw_rate > 0 && yawController.rate_control_enabled();
+    const bool cfj_mode = control_mode == &mode_manual || control_mode == &mode_fbwa ||
+                          control_mode == &mode_acro || cfj_yaw_autotune ||
+                          (control_mode == &mode_cfj_test && mode_cfj_test.keep_integrators());
     g2.cfj_mixer.update(cfj_mode && arming.is_armed_and_safety_off() &&
                         !any_failsafe_triggered() && !failsafe.rc_failsafe,
                         SRV_Channels::get_output_scaled(SRV_Channel::k_rudder));

@@ -37,6 +37,9 @@ uint8_t GCS_MAVLINK_Plane::base_mode() const
 #endif
     case Mode::Number::STABILIZE:
     case Mode::Number::FLY_BY_WIRE_A:
+#if AP_PLANE_CFJ_ENABLED
+    case Mode::Number::CFJ_TEST:
+#endif
     case Mode::Number::AUTOTUNE:
     case Mode::Number::FLY_BY_WIRE_B:
 #if HAL_QUADPLANE_ENABLED
@@ -1284,6 +1287,9 @@ uint8_t GCS_MAVLINK_Plane::send_available_mode(uint8_t index) const
         &plane.mode_training,
         &plane.mode_acro,
         &plane.mode_fbwa,
+#if AP_PLANE_CFJ_ENABLED
+        &plane.mode_cfj_test,
+#endif
         &plane.mode_fbwb,
         &plane.mode_cruise,
         &plane.mode_autotune,

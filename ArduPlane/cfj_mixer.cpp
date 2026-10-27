@@ -9,7 +9,7 @@
 const AP_Param::GroupInfo AP_CFJ_Mixer::var_info[] = {
     // @Param: ENABLE
     // @DisplayName: CFJ single-sided allocation
-    // @Description: Map positive rudder scaled output to left CFJ (Actuator4), negative to right CFJ (Actuator5). Zero closes both. Requires one non-reversed output for each function, with MIN as off and MAX as full. Only MANUAL, FBWA and ACRO are enabled by this experimental integration. No yaw controller or baseline is added.
+    // @Description: Map positive rudder scaled output to left CFJ (Actuator4), negative to right CFJ (Actuator5). Zero closes both. Requires one non-reversed output for each function, with MIN as off and MAX as full. MANUAL, FBWA, ACRO, and yaw-only AUTOTUNE with rate control are enabled. No yaw controller or baseline is added.
     // @Values: 0:Disabled,1:Enabled
     // @User: Advanced
     AP_GROUPINFO_FLAGS("ENABLE", 0, AP_CFJ_Mixer, _enable, 0, AP_PARAM_FLAG_ENABLE),

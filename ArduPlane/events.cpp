@@ -29,6 +29,9 @@ void Plane::rc_failsafe_short_on_event()
     case Mode::Number::STABILIZE:
     case Mode::Number::ACRO:
     case Mode::Number::FLY_BY_WIRE_A:
+#if AP_PLANE_CFJ_ENABLED
+    case Mode::Number::CFJ_TEST:
+#endif
     case Mode::Number::AUTOTUNE:
     case Mode::Number::FLY_BY_WIRE_B:
     case Mode::Number::CRUISE:
@@ -125,6 +128,9 @@ void Plane::failsafe_long_on_event(enum failsafe_state fstype, ModeReason reason
     case Mode::Number::STABILIZE:
     case Mode::Number::ACRO:
     case Mode::Number::FLY_BY_WIRE_A:
+#if AP_PLANE_CFJ_ENABLED
+    case Mode::Number::CFJ_TEST:
+#endif
     case Mode::Number::AUTOTUNE:
     case Mode::Number::FLY_BY_WIRE_B:
     case Mode::Number::CRUISE:

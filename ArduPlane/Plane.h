@@ -154,6 +154,9 @@ public:
     friend class ModeTraining;
     friend class ModeAcro;
     friend class ModeFBWA;
+#if AP_PLANE_CFJ_ENABLED
+    friend class ModeCFJTest;
+#endif
     friend class ModeFBWB;
     friend class ModeCruise;
     friend class ModeAutoTune;
@@ -300,6 +303,9 @@ private:
     ModeTraining mode_training;
     ModeAcro mode_acro;
     ModeFBWA mode_fbwa;
+#if AP_PLANE_CFJ_ENABLED
+    ModeCFJTest mode_cfj_test;
+#endif
     ModeFBWB mode_fbwb;
     ModeCruise mode_cruise;
     ModeAutoTune mode_autotune;

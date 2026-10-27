@@ -473,7 +473,12 @@ void Plane::stabilize()
     /*
       see if we should zero the attitude controller integrators. 
      */
-    if (is_zero(get_throttle_input()) &&
+    bool reset_ground_integrators = true;
+#if AP_PLANE_CFJ_ENABLED
+    // A fixed wind-tunnel support has zero groundspeed while the loops are active.
+    reset_ground_integrators = control_mode != &mode_cfj_test || !mode_cfj_test.keep_integrators();
+#endif
+    if (reset_ground_integrators && is_zero(get_throttle_input()) &&
         fabsf(relative_altitude) < 5.0f && 
         fabsf(barometer.get_climb_rate()) < 0.5f &&
         ahrs.groundspeed() < 3) {

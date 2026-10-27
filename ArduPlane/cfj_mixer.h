@@ -12,6 +12,7 @@ class AP_CFJ_Mixer {
 public:
     AP_CFJ_Mixer() { AP_Param::setup_object_defaults(this, var_info); }
     void update(bool allowed, float yaw_scaled);
+    bool enabled() const { return _enable.get() != 0; }
     static const AP_Param::GroupInfo var_info[];
 
 private:

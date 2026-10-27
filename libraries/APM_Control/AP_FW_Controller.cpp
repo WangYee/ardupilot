@@ -55,6 +55,16 @@ bool AP_FW_Controller::should_apply_input_shaping() const
 // Run angle controller
 float AP_FW_Controller::run_angle_control(int32_t desired_angle_cd, float scaler, bool disable_integrator, bool ground_mode)
 {
+    return run_axis_rate_control(get_angle_rate_target(desired_angle_cd), scaler, disable_integrator, ground_mode);
+}
+
+float AP_FW_Controller::run_body_rate_control(float rate_degs, float scaler, bool disable_integrator, bool ground_mode)
+{
+    return run_rate_control(rate_limit_degs(rate_degs), scaler, disable_integrator, ground_mode);
+}
+
+float AP_FW_Controller::get_angle_rate_target(int32_t desired_angle_cd, bool coordination)
+{
     // Ensure tau is valid
     if (gains.tau < 0.05f) {
         gains.tau.set(0.05f);
@@ -70,15 +80,16 @@ float AP_FW_Controller::run_angle_control(int32_t desired_angle_cd, float scaler
         reset_input_shaping_deg(desired_angle_deg, desired_rate_degs);
 
         // Add coordination offset
-        desired_rate_degs += get_rate_target_offset_degs();
+        if (coordination) {
+            desired_rate_degs += get_rate_target_offset_degs();
+        }
 
         // Apply rate limits if enabled
         if (should_apply_rate_limits()) {
             desired_rate_degs = rate_limit_degs(desired_rate_degs);
         }
 
-        // Run rate controller
-        return run_axis_rate_control(desired_rate_degs, scaler, disable_integrator, ground_mode);
+        return desired_rate_degs;
     }
 
     // Apply input shaping to desired angle
@@ -120,10 +131,10 @@ float AP_FW_Controller::run_angle_control(int32_t desired_angle_cd, float scaler
     float desired_rate_degs = sqrt_controller(angle_err_deg, angle_gain, accel_max * 0.5, dt);
 
     // Add feed forward rate demand and offset then constrain to rate limit
-    desired_rate_degs = rate_limit_degs(desired_rate_degs + rate_target_degs + get_rate_target_offset_degs());
+    desired_rate_degs = rate_limit_degs(desired_rate_degs + rate_target_degs +
+                                      (coordination ? get_rate_target_offset_degs() : 0.0f));
 
-    // Run rate controller
-    return run_axis_rate_control(desired_rate_degs, scaler, disable_integrator, ground_mode);
+    return desired_rate_degs;
 }
 
 /*

@@ -71,6 +71,9 @@ public:
         AUTOLAND      = 26,
 #endif
 
+#if AP_PLANE_CFJ_ENABLED
+        CFJ_TEST      = 31,
+#endif
     // Mode number 30 reserved for "offboard" for external/lua control.
     };
 
@@ -635,6 +638,30 @@ public:
 #endif
 
 };
+
+#if AP_PLANE_CFJ_ENABLED
+class ModeCFJTest : public Mode
+{
+public:
+    Number mode_number() const override { return Number::CFJ_TEST; }
+    const char *name() const override { return "CFJ_TEST"; }
+    const char *name4() const override { return "CFJT"; }
+    void update() override;
+    void run() override;
+    bool keep_integrators() const;
+    bool mode_allows_autotuning() const override;
+    bool use_throttle_limits() const override;
+    bool use_battery_compensation() const override { return false; }
+
+protected:
+    bool _enter() override;
+    void _exit() override;
+    bool _pre_arm_checks(size_t buflen, char *buffer) const override;
+
+private:
+    bool was_active = false;
+};
+#endif
 
 class ModeFBWB : public Mode
 {

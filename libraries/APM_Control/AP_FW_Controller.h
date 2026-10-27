@@ -15,6 +15,14 @@ public:
     // Run angle controller
     float run_angle_control(int32_t desired_angle_cd, float scaler, bool disable_integrator, bool ground_mode);
 
+    // Without coordination, interpret the shaped angle-loop output as an Euler rate.
+    float get_angle_rate_target(int32_t desired_angle_cd, bool coordination = true);
+
+    // Already transformed body targets: no second input shaper or angle-axis corrections.
+    float run_body_rate_control(float rate_degs, float scaler, bool disable_integrator, bool ground_mode);
+    float constrain_body_rate_target(float rate_degs) const { return rate_limit_degs(rate_degs); }
+    void reset_angle_target_rate(float euler_rate_degs) { reset_input_shaping_deg(get_measured_angle_deg(), euler_rate_degs); }
+
     // Run pure rate control
     float run_rate_control(float desired_rate_degs, float scaler);
 

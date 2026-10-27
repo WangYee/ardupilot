@@ -35,6 +35,9 @@ void GCS_Plane::update_vehicle_sensor_status_flags(void)
 
     case Mode::Number::STABILIZE:
     case Mode::Number::FLY_BY_WIRE_A:
+#if AP_PLANE_CFJ_ENABLED
+    case Mode::Number::CFJ_TEST:
+#endif
     case Mode::Number::AUTOTUNE:
 #if HAL_QUADPLANE_ENABLED
     case Mode::Number::QSTABILIZE:

@@ -25,6 +25,11 @@ Mode *Plane::mode_from_mode_num(const enum Mode::Number num)
     case Mode::Number::FLY_BY_WIRE_A:
         ret = &mode_fbwa;
         break;
+#if AP_PLANE_CFJ_ENABLED
+    case Mode::Number::CFJ_TEST:
+        ret = &mode_cfj_test;
+        break;
+#endif
     case Mode::Number::FLY_BY_WIRE_B:
         ret = &mode_fbwb;
         break;
