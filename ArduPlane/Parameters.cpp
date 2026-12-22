@@ -1279,6 +1279,12 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     // @User: Advanced
     AP_GROUPINFO("GUIDED_TIMEOUT", 40, ParametersG2, guided_timeout, 3.0f),
 
+#if AP_FEETECHSTS_ENABLED
+    // @Group: FTS_
+    // @Path: ../libraries/AP_FeetechSTS/AP_FeetechSTS.cpp
+    AP_SUBGROUPINFO(feetech_sts, "FTS_", 41, ParametersG2, AP_FeetechSTS),
+#endif
+
     AP_GROUPEND
 };
 

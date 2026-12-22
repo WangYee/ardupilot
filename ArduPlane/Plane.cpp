@@ -65,6 +65,9 @@ const AP_Scheduler::Task Plane::scheduler_tasks[] = {
     FAST_TASK(update_control_mode),
     FAST_TASK(stabilize),
     FAST_TASK(set_servos),
+#if AP_FEETECHSTS_ENABLED
+    SCHED_TASK_CLASS(AP_FeetechSTS, &plane.g2.feetech_sts, update, 100, 150, 4),
+#endif
     SCHED_TASK(read_radio,             50,    100,   6),
     SCHED_TASK(check_short_rc_failsafe,   50,    100,   9),
     SCHED_TASK(update_speed_height,    50,    200,  12),

@@ -505,6 +505,10 @@ public:
     // control over servo output ranges
     SRV_Channels servo_channels;
 
+#if AP_FEETECHSTS_ENABLED
+    AP_FeetechSTS feetech_sts;
+#endif
+
 #if HAL_SOARING_ENABLED
     // ArduSoar parameters
     SoaringController soaring_controller;
