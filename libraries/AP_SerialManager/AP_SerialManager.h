@@ -88,6 +88,7 @@ public:
         SerialProtocol_IBUS_Telem = 49,                // i-BUS telemetry data, ie via sensor port of FS-iA6B
         SerialProtocol_IOMCU = 50,                     // IOMCU 
         SerialProtocol_FeetechSTS = 52,                // Local Plane extension
+        SerialProtocol_AirAngle = 53,                  // Local Plane extension
         SerialProtocol_NumProtocols                    // must be the last value
     };
 

@@ -509,6 +509,10 @@ public:
     AP_FeetechSTS feetech_sts;
 #endif
 
+#if AP_AIRANGLE_ENABLED
+    AP_AirAngle air_angle;
+#endif
+
 #if HAL_SOARING_ENABLED
     // ArduSoar parameters
     SoaringController soaring_controller;

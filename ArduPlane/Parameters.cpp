@@ -1285,6 +1285,12 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     AP_SUBGROUPINFO(feetech_sts, "FTS_", 41, ParametersG2, AP_FeetechSTS),
 #endif
 
+#if AP_AIRANGLE_ENABLED
+    // @Group: VANE_
+    // @Path: ../libraries/AP_AirAngle/AP_AirAngle.cpp
+    AP_SUBGROUPINFO(air_angle, "VANE_", 42, ParametersG2, AP_AirAngle),
+#endif
+
     AP_GROUPEND
 };
 

@@ -93,6 +93,9 @@ const AP_Scheduler::Task Plane::scheduler_tasks[] = {
 #if AP_RANGEFINDER_ENABLED
     SCHED_TASK(read_rangefinder,       50,    100, 78),
 #endif
+#if AP_AIRANGLE_ENABLED
+    SCHED_TASK_CLASS(AP_AirAngle, &plane.g2.air_angle, update, 100, 150, 79),
+#endif
 #if AP_ICENGINE_ENABLED
     SCHED_TASK_CLASS(AP_ICEngine,      &plane.g2.ice_control, update,     10, 100,  81),
 #endif
